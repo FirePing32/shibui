@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 480" width="880" height="480" font-family="ui-sans-serif, -apple-system, 'Segoe UI', Roboto, sans-serif">
+  <rect width="880" height="480" rx="10" fill="#f7f8fa"/>
+
+  <text x="28" y="38" font-size="17" font-weight="600" fill="#1f2933">One spec, two programs</text>
+  <text x="28" y="60" font-size="13" fill="#6b7280">The builder edits, tests and compiles a HarnessSpec. The agent binary runs it behind an OpenAI-compatible API.</text>
+
+  <!-- browser -->
+  <rect x="28" y="96" width="150" height="88" rx="8" fill="#ffffff" stroke="#cbd2d9" stroke-width="1.5"/>
+  <text x="103" y="126" font-size="13.5" font-weight="600" fill="#1f2933" text-anchor="middle">Builder UI</text>
+  <text x="103" y="146" font-size="11" fill="#8b93a1" text-anchor="middle">14 component steps</text>
+  <text x="103" y="163" font-size="11" fill="#8b93a1" text-anchor="middle">vanilla JS, no build step</text>
+
+  <path d="M178 140 L218 140" stroke="#9aa5b1" stroke-width="1.5" marker-end="url(#ar)"/>
+  <text x="198" y="132" font-size="10.5" fill="#6b7280" text-anchor="middle">JSON</text>
+
+  <!-- builder server -->
+  <rect x="218" y="82" width="410" height="310" rx="10" fill="#ffffff" stroke="#b8c1cc" stroke-width="1.8"/>
+  <text x="238" y="106" font-size="13" font-weight="600" fill="#3e4c59">openharness (builder)</text>
+  <text x="612" y="106" font-size="11" fill="#9aa5b1" text-anchor="end">one Go process</text>
+
+  <rect x="238" y="120" width="170" height="56" rx="7" fill="#eef2f6" stroke="#cbd2d9"/>
+  <text x="323" y="143" font-size="12" font-weight="600" fill="#1f2933" text-anchor="middle">catalog · validate</text>
+  <text x="323" y="161" font-size="10.5" fill="#6b7280" text-anchor="middle">presets, every error at once</text>
+
+  <rect x="238" y="190" width="170" height="76" rx="7" fill="#eef2f6" stroke="#cbd2d9"/>
+  <text x="323" y="213" font-size="12" font-weight="600" fill="#1f2933" text-anchor="middle">preview</text>
+  <text x="323" y="231" font-size="10.5" fill="#6b7280" text-anchor="middle">the real runtime, in-process</text>
+  <text x="323" y="248" font-size="10.5" fill="#6b7280" text-anchor="middle">sandboxed in public mode</text>
+
+  <rect x="238" y="280" width="170" height="92" rx="7" fill="#eef2f6" stroke="#cbd2d9"/>
+  <text x="323" y="303" font-size="12" font-weight="600" fill="#1f2933" text-anchor="middle">build</text>
+  <text x="323" y="321" font-size="10.5" fill="#6b7280" text-anchor="middle">runtime source is embedded</text>
+  <text x="323" y="338" font-size="10.5" fill="#6b7280" text-anchor="middle">spec → -ldflags -X</text>
+  <text x="323" y="355" font-size="10.5" fill="#6b7280" text-anchor="middle">go build, 6 targets</text>
+
+  <!-- spec -->
+  <rect x="436" y="120" width="172" height="252" rx="8" fill="#f0f4f8" stroke="#9fb3c8" stroke-width="1.6"/>
+  <text x="522" y="144" font-size="12.5" font-weight="600" fill="#334e68" text-anchor="middle">HarnessSpec</text>
+  <text x="522" y="161" font-size="10.5" fill="#6b7280" text-anchor="middle">one declarative document</text>
+  <g font-size="11" fill="#3e4c59">
+    <text x="456" y="188">server · model</text>
+    <text x="456" y="208">prompt · tools · MCP</text>
+    <text x="456" y="228">skills · memory</text>
+    <text x="456" y="248">sessions · context</text>
+    <text x="456" y="268">loop · sub-agents</text>
+    <text x="456" y="288">permissions</text>
+    <text x="456" y="308">guardrails · hooks</text>
+    <text x="456" y="328">observability</text>
+  </g>
+  <text x="522" y="356" font-size="10" fill="#829ab1" text-anchor="middle">same Go types everywhere</text>
+
+  <path d="M408 228 L436 228" stroke="#9aa5b1" stroke-width="1.5" marker-start="url(#ar)"/>
+  <path d="M408 326 L436 326" stroke="#9aa5b1" stroke-width="1.5" marker-start="url(#ar)"/>
+
+  <!-- outputs -->
+  <path d="M628 326 L668 326 L668 168 L680 168" fill="none" stroke="#9aa5b1" stroke-width="1.5" marker-end="url(#ar)"/>
+  <path d="M668 268 L680 268" fill="none" stroke="#9aa5b1" stroke-width="1.5" marker-end="url(#ar)"/>
+
+  <rect x="680" y="120" width="172" height="96" rx="8" fill="#ffffff" stroke="#cbd2d9" stroke-width="1.5"/>
+  <text x="766" y="144" font-size="13" font-weight="600" fill="#1f2933" text-anchor="middle">agent binary</text>
+  <text x="766" y="163" font-size="10.5" fill="#6b7280" text-anchor="middle">name-os-arch, ≈7 MB, static</text>
+  <text x="766" y="180" font-size="10.5" fill="#6b7280" text-anchor="middle">spec baked in</text>
+  <text x="766" y="197" font-size="10.5" fill="#6b7280" text-anchor="middle">/v1/chat/completions</text>
+
+  <rect x="680" y="234" width="172" height="70" rx="8" fill="#ffffff" stroke="#cbd2d9" stroke-width="1.5"/>
+  <text x="766" y="257" font-size="13" font-weight="600" fill="#1f2933" text-anchor="middle">Docker bundle</text>
+  <text x="766" y="275" font-size="10.5" fill="#6b7280" text-anchor="middle">+ linux amd64 / arm64</text>
+  <text x="766" y="292" font-size="10.5" fill="#6b7280" text-anchor="middle">Dockerfile · compose</text>
+
+  <rect x="680" y="326" width="172" height="56" rx="8" fill="#ffffff" stroke="#cbd2d9" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <text x="766" y="349" font-size="12" font-weight="600" fill="#1f2933" text-anchor="middle">any OpenAI client</text>
+  <text x="766" y="366" font-size="10.5" fill="#6b7280" text-anchor="middle">SDKs · LangChain · curl</text>
+  <path d="M852 354 L866 354 L866 168 L854 168" fill="none" stroke="#9aa5b1" stroke-width="1.5" marker-end="url(#ar)" stroke-dasharray="4 3"/>
+  <text x="862" y="262" font-size="10" fill="#6b7280" text-anchor="middle" transform="rotate(90 862 262)">calls</text>
+
+  <text x="28" y="428" font-size="11.5" fill="#6b7280">The builder's preview and the downloaded binary run the same runtime package against the same spec,</text>
+  <text x="28" y="446" font-size="11.5" fill="#6b7280">so what you test is what you ship. The binary needs nothing installed on the target machine.</text>
+
+  <defs>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#9aa5b1"/>
+    </marker>
+  </defs>
+</svg>

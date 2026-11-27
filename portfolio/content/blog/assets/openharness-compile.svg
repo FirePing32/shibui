@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 360" width="880" height="360" font-family="ui-sans-serif, -apple-system, 'Segoe UI', Roboto, sans-serif">
+  <rect width="880" height="360" rx="10" fill="#f7f8fa"/>
+
+  <text x="28" y="38" font-size="17" font-weight="600" fill="#1f2933">How a spec becomes a binary</text>
+  <text x="28" y="60" font-size="13" fill="#6b7280">No templates and no code generation: the spec rides into a prebuilt runtime as a link-time string.</text>
+
+  <!-- build-time row -->
+  <text x="28" y="96" font-size="11" font-weight="600" fill="#829ab1" letter-spacing="0.06em">AT BUILD TIME (builder)</text>
+
+  <rect x="28" y="108" width="150" height="70" rx="8" fill="#ffffff" stroke="#cbd2d9" stroke-width="1.5"/>
+  <text x="103" y="134" font-size="12.5" font-weight="600" fill="#1f2933" text-anchor="middle">spec JSON</text>
+  <text x="103" y="152" font-size="10.5" fill="#6b7280" text-anchor="middle">validated first</text>
+  <text x="103" y="167" font-size="10.5" fill="#6b7280" text-anchor="middle">every error at once</text>
+
+  <path d="M178 143 L210 143" stroke="#9aa5b1" stroke-width="1.5" marker-end="url(#ar)"/>
+
+  <rect x="210" y="108" width="150" height="70" rx="8" fill="#ffffff" stroke="#cbd2d9" stroke-width="1.5"/>
+  <text x="285" y="134" font-size="12.5" font-weight="600" fill="#1f2933" text-anchor="middle">gzip + base64</text>
+  <text x="285" y="152" font-size="10.5" fill="#6b7280" text-anchor="middle">a few KB, safe to pass</text>
+  <text x="285" y="167" font-size="10.5" fill="#6b7280" text-anchor="middle">on a command line</text>
+
+  <path d="M360 143 L392 143" stroke="#9aa5b1" stroke-width="1.5" marker-end="url(#ar)"/>
+
+  <rect x="392" y="100" width="282" height="86" rx="8" fill="#f0f4f8" stroke="#9fb3c8" stroke-width="1.6"/>
+  <text x="533" y="124" font-size="12.5" font-weight="600" fill="#334e68" text-anchor="middle">go build ./cmd/harness</text>
+  <text x="533" y="143" font-size="10.5" fill="#3e4c59" text-anchor="middle" font-family="ui-monospace, Menlo, monospace">-ldflags "-X main.embeddedSpec=…"</text>
+  <text x="533" y="160" font-size="10.5" fill="#6b7280" text-anchor="middle">GOOS/GOARCH × 6 · CGO_ENABLED=0 · -trimpath</text>
+  <text x="533" y="176" font-size="10.5" fill="#6b7280" text-anchor="middle">≈1 s with a warm cache</text>
+
+  <path d="M674 143 L706 143" stroke="#9aa5b1" stroke-width="1.5" marker-end="url(#ar)"/>
+
+  <rect x="706" y="108" width="146" height="70" rx="8" fill="#ffffff" stroke="#cbd2d9" stroke-width="1.5"/>
+  <text x="779" y="134" font-size="12.5" font-weight="600" fill="#1f2933" text-anchor="middle">static binary</text>
+  <text x="779" y="152" font-size="10.5" fill="#6b7280" text-anchor="middle">≈7 MB, no deps</text>
+  <text x="779" y="167" font-size="10.5" fill="#6b7280" text-anchor="middle">Mach-O · ELF · PE</text>
+
+  <!-- source cache -->
+  <rect x="392" y="212" width="282" height="52" rx="7" fill="#eef2f6" stroke="#cbd2d9"/>
+  <text x="533" y="234" font-size="11" fill="#3e4c59" text-anchor="middle">runtime source is go:embed-ed in the builder,</text>
+  <text x="533" y="251" font-size="11" fill="#3e4c59" text-anchor="middle">extracted once to a content-hashed cache dir</text>
+  <path d="M533 212 L533 188" stroke="#9aa5b1" stroke-width="1.5" marker-end="url(#ar)"/>
+
+  <!-- run-time row -->
+  <text x="706" y="212" font-size="11" font-weight="600" fill="#829ab1" letter-spacing="0.06em">AT START-UP</text>
+  <g font-size="11" fill="#3e4c59">
+    <text x="706" y="234">decode → Parse over</text>
+    <text x="706" y="251">defaults → Validate</text>
+    <text x="706" y="268">→ serve (or --spec file)</text>
+  </g>
+  <path d="M779 178 L779 198" stroke="#9aa5b1" stroke-width="1.5" marker-end="url(#ar)"/>
+
+  <text x="28" y="312" font-size="11.5" fill="#6b7280">Because the spec is just data, any binary can run any other spec with --spec, and --print-spec shows what is baked in.</text>
+  <text x="28" y="330" font-size="11.5" fill="#6b7280">Secrets never enter it: the spec names environment variables, and the binary reads them when it starts.</text>
+
+  <defs>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#9aa5b1"/>
+    </marker>
+  </defs>
+</svg>
